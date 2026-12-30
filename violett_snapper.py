@@ -1,7 +1,6 @@
 import cv2
 import time
 import os
-from tqdm import tqdm
 import numpy as np
 from datetime import datetime
 
@@ -47,8 +46,14 @@ def list_available_cameras(max_cameras=10):
     return available_cameras        
 
 def countdown_timer_with_progress(seconds):
-    for _ in tqdm(range(seconds), desc="До следующего кадра", ncols=100):
-        time.sleep(1)
+    bar_width = 20
+    for remaining in range(seconds, -1, -1):
+        filled = round(bar_width * remaining / seconds) if seconds else 0
+        bar = "█" * filled + "░" * (bar_width - filled)
+        print(f"\rДо следующего кадра: {remaining:2d}s [{bar}]", end="", flush=True)
+        if remaining:
+            time.sleep(1)
+    print()
 
 if __name__ == "__main__":
     # Базовая директория для сохранения фотографий
